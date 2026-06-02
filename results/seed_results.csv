@@ -1,0 +1,4 @@
+seed,BLEU,estado
+42,4.53,ok
+123,,sin checkpoint
+7,,sin checkpoint

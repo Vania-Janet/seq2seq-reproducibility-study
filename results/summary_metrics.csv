@@ -1,0 +1,2 @@
+checkpoint,epoch,val_loss,beam_size,BLEU,BLEU_CI_low,BLEU_CI_high,UNK_%,length_ratio_mean
+../checkpoints/reversed_seed42.pt,19,4.4193,5,4.31,3.83,4.8,13.13,0.991
