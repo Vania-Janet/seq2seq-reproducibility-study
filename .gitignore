@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datos pesados (descargar con los scripts del notebook 01)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Checkpoints (regenerables con entrenamiento)
+checkpoints/*.pt
+!checkpoints/.gitkeep
+
+# Resultados y figuras (regenerables)
+results/*.csv
+figures/*.png
+!results/.gitkeep
+!figures/.gitkeep
+
+# macOS
+.DS_Store
+
+# Report PDF compilado
+report/*.pdf
+!report/.gitkeep

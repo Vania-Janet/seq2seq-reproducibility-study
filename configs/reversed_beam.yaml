@@ -1,0 +1,35 @@
+# Ablación A4 — Exploración de beam size
+# Usa el modelo ya entrenado (baseline_reversed); solo cambia la inferencia.
+# Ejecutar con beam_size en {1, 2, 5, 12} y registrar BLEU y latencia.
+
+experiment:
+  name: reversed_beam
+  seed: 42
+  reverse_src: true
+
+data:
+  train_path: data/splits/train.csv
+  val_path:   data/splits/val.csv
+  test_path:  data/splits/test.csv
+  max_len:    50
+  min_freq:   2
+  batch_size: 64
+  num_workers: 0
+
+model:
+  embed_dim:  256
+  hidden_dim: 256
+  num_layers: 4
+  dropout:    0.2
+
+training:
+  epochs:                20
+  learning_rate:         0.7
+  optimizer:             sgd
+  clip:                  5.0
+  teacher_forcing_ratio: 0.5
+  checkpoint_path:       checkpoints/reversed_seed42.pt   # reutiliza el baseline
+
+inference:
+  beam_sizes: [1, 2, 5, 12]   # iterar sobre estos valores en el notebook
+  max_len:    50
