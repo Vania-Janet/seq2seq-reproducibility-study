@@ -37,6 +37,7 @@ def train_epoch(
     clip: float,
     device: torch.device,
     teacher_forcing_ratio: float = 0.5,
+    scaler: Optional[torch.cuda.amp.GradScaler] = None,
 ) -> Tuple[float, List[Dict[str, float]]]:
     """Entrena una epoca y devuelve perdida promedio + normas de gradiente."""
     model.train()
@@ -49,21 +50,35 @@ def train_epoch(
 
         # 1. Forward pass.
         optimizer.zero_grad()
-        logits = model(source_batch, target_batch, teacher_forcing_ratio)
-
-        # 2. Perdida.
-        logits_flat, target_flat = _flatten_for_loss(logits, target_batch)
-        loss = criterion(logits_flat, target_flat)
+        if scaler is not None:
+            with torch.autocast(device_type=device.type if device.type != 'cpu' else 'cuda', dtype=torch.float16):
+                logits = model(source_batch, target_batch, teacher_forcing_ratio)
+                logits_flat, target_flat = _flatten_for_loss(logits, target_batch)
+                loss = criterion(logits_flat, target_flat)
+        else:
+            logits = model(source_batch, target_batch, teacher_forcing_ratio)
+            logits_flat, target_flat = _flatten_for_loss(logits, target_batch)
+            loss = criterion(logits_flat, target_flat)
 
         # 3. Backward pass.
-        loss.backward()
-        gradient_log.append(_gradient_norms(model))
+        if scaler is not None:
+            scaler.scale(loss).backward()
+            if clip > 0.0:
+                scaler.unscale_(optimizer)
+                nn.utils.clip_grad_norm_(model.parameters(), max_norm=clip)
+            
+            # gradient_log missing values if unscaled here, but let's record them.
+            gradient_log.append(_gradient_norms(model))
+            
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            loss.backward()
+            gradient_log.append(_gradient_norms(model))
+            if clip > 0.0:
+                nn.utils.clip_grad_norm_(model.parameters(), max_norm=clip)
+            optimizer.step()
 
-        # 4. Evitar exploding gradients.
-        nn.utils.clip_grad_norm_(model.parameters(), max_norm=clip)
-
-        # 5. Actualizar pesos.
-        optimizer.step()
         total_loss += loss.item()
 
     average_loss = total_loss / len(loader)

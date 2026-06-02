@@ -21,6 +21,9 @@ def plot_training_curves(
     save_path: Optional[str] = None,
 ) -> plt.Figure:
     """Grafica train loss y val loss por epoca."""
+    from src.utils import set_plot_style
+    set_plot_style()
+    
     epochs = range(1, len(train_losses) + 1)
     fig, ax = plt.subplots(figsize=(8, 4))
 
@@ -42,6 +45,9 @@ def plot_gradient_norms(
     save_path: Optional[str] = None,
 ) -> plt.Figure:
     """Grafica normas L2 de gradiente durante los primeros pasos."""
+    from src.utils import set_plot_style
+    set_plot_style()
+    
     if not grad_norms_log:
         raise ValueError("grad_norms_log esta vacio.")
 
@@ -71,6 +77,9 @@ def plot_bleu_by_length(
     save_path: Optional[str] = None,
 ) -> plt.Figure:
     """Grafica BLEU por grupos de longitud."""
+    from src.utils import set_plot_style
+    set_plot_style()
+    
     labels = list(bleu_by_len.keys())
     values = list(bleu_by_len.values())
 
@@ -89,6 +98,9 @@ def plot_length_ratio(
     save_path: Optional[str] = None,
 ) -> plt.Figure:
     """Grafica len(hipotesis) / len(referencia)."""
+    from src.utils import set_plot_style
+    set_plot_style()
+    
     mean_ratio = float(np.mean(ratios))
 
     fig, ax = plt.subplots(figsize=(7, 4))
@@ -117,6 +129,9 @@ def plot_pareto(
     save_path: Optional[str] = None,
 ) -> plt.Figure:
     """Grafica calidad contra costo: BLEU, latencia y parametros."""
+    from src.utils import set_plot_style
+    set_plot_style()
+    
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
     marker_sizes = [max(param_count * 10, 30) for param_count in params_m]
 

@@ -60,3 +60,45 @@ def parameter_breakdown(model: torch.nn.Module) -> None:
 
     print("-" * 70)
     print(f"  {'TOTAL':<53} {total:>12,}")
+
+
+def set_plot_style() -> None:
+    """Configura un estilo moderno, limpio y muy profesional para publicacion/reporte."""
+    import matplotlib.pyplot as plt
+    try:
+        import seaborn as sns
+        sns.set_theme(style="whitegrid")
+    except ImportError:
+        pass
+
+    plt.rcParams.update({
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "DejaVu Serif", "serif"],
+        "font.size": 11,
+        "axes.titlesize": 13,
+        "axes.titleweight": "bold",
+        "axes.titlepad": 12,
+        "axes.labelsize": 11,
+        "axes.labelweight": "bold",
+        "axes.labelpad": 8,
+        "xtick.labelsize": 10,
+        "ytick.labelsize": 10,
+        "grid.color": "#e2e2e2",
+        "grid.linestyle": "--",
+        "grid.linewidth": 0.8,
+        "grid.alpha": 0.7,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.linewidth": 1.2,
+        "axes.edgecolor": "#333333",
+        "legend.fontsize": 10,
+        "legend.frameon": True,
+        "legend.edgecolor": "#d3d3d3",
+        "legend.facecolor": "#ffffff",
+        "legend.framealpha": 0.9,
+        "figure.facecolor": "#ffffff",
+        "figure.dpi": 150,
+        "savefig.dpi": 300,
+        "savefig.bbox": "tight",
+        "savefig.facecolor": "#ffffff"
+    })
